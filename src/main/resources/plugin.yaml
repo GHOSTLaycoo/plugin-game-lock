@@ -1,0 +1,18 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: game-lock
+spec:
+  enabled: true
+  requires: ">=2.25.0"
+  author:
+    name: GHOSTLaycoo
+    website: https://github.com/GHOSTLaycoo
+  logo: logo.svg
+  homepage: https://github.com/GHOSTLaycoo/plugin-game-lock
+  issues: https://github.com/GHOSTLaycoo/plugin-game-lock/issues
+  license:
+    - name: Apache-2.0
+      url: https://github.com/GHOSTLaycoo/plugin-game-lock/blob/main/LICENSE
+  displayName: "GameLock 游戏锁"
+  description: "为文章设置小游戏挑战，读者通过点亮九宫格、数字排序、五子棋或中国象棋残局解锁全文。"

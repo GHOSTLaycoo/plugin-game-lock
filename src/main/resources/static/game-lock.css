@@ -1,0 +1,491 @@
+:host {
+  display: block;
+  max-width: 100%;
+  margin: 1em auto;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: clamp(660px, 80svh, 820px);
+  padding: 72px 0;
+  overflow: hidden;
+}
+.preview {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  text-align: start;
+  font-size: 1em;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+  filter: blur(4px);
+  opacity: 0.6;
+  mask-image: linear-gradient(transparent, #000 5%, #000 84%, transparent);
+}
+.preview div {
+  margin: 0 0 1.15em;
+}
+.preview .h {
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.preview .l {
+  display: list-item;
+  margin-left: 1.6em;
+  margin-bottom: 0.25em;
+}
+.preview .q,
+.preview .c {
+  padding: 1em;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.preview .q {
+  border-left: 4px solid currentColor;
+}
+.preview .m {
+  height: 12em;
+  border-radius: 10px;
+  background: currentColor;
+  opacity: 0.22;
+}
+section {
+  color-scheme: light dark;
+  --ink: light-dark(#222943, #f3f5ff);
+  --muted: light-dark(#515d75, #c4cde1);
+  --accent: light-dark(#4757b6, #c1caff);
+  --edge: light-dark(#fffc, #ffffff36);
+  --glass: light-dark(#f8faff59, #18203769);
+  --mist: light-dark(#dbe1ff4d, #6773ac30);
+  --key: light-dark(#ffffff91, #ffffff13);
+  --line: light-dark(#7585b036, #ffffff24);
+  --halo: light-dark(#798ef540, #0004);
+  --ring: light-dark(#8391b1, #a2aec8);
+  color: var(--ink);
+  position: relative;
+  box-sizing: border-box;
+  width: min(428px, 92%);
+  overflow-wrap: anywhere;
+  background: linear-gradient(140deg, var(--edge) -40%, transparent 45%, var(--mist)), var(--glass);
+  -webkit-backdrop-filter: blur(9px) saturate(145%);
+  backdrop-filter: blur(9px) saturate(145%);
+  border: 1px solid var(--edge);
+  border-radius: 28px;
+  padding: 26px 24px 22px;
+  box-shadow:
+    inset 0 1px 1px #ffffff52,
+    0 18px 50px #1424541c,
+    0 3px 9px #1326560d,
+    0 0 0 1px #7782ba1a;
+  text-align: center;
+  font:
+    15px/1.6 system-ui,
+    sans-serif;
+}
+:host-context(.light) section,
+:host-context([data-theme='light']) section {
+  color-scheme: light;
+}
+:host-context(.dark) section,
+:host-context([data-theme='dark']) section {
+  color-scheme: dark;
+}
+@supports not (color: light-dark(black, white)) {
+  section {
+    --ink: #222943;
+    --muted: #515d75;
+    --accent: #4757b6;
+    --edge: #fffc;
+    --glass: #f8faffcf;
+    --mist: #dbe1ff4d;
+    --key: #ffffff91;
+    --line: #7585b036;
+    --halo: #798ef540;
+    --ring: #8391b1;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  section {
+    background: var(--glass);
+    background: light-dark(#f5f7ffed, #202941f2);
+  }
+}
+svg {
+  display: block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 600 12px/1.6 system-ui;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+}
+small::before,
+small::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.28;
+}
+h3 {
+  color: inherit;
+  font: 700 24px/1.4 system-ui;
+  margin: 10px 0 6px;
+  letter-spacing: 0.04em;
+}
+p {
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 21em;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 254px;
+  margin: 22px auto 16px;
+  gap: 10px;
+}
+button {
+  cursor: pointer;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  font: 550 14px system-ui;
+  color: var(--ink);
+  padding: 10px 15px;
+  background: var(--key);
+  touch-action: manipulation;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  transition:
+    transform 0.16s,
+    box-shadow 0.2s;
+  box-shadow:
+    inset 0 1px 0 var(--edge),
+    0 2px 5px #1a265408;
+}
+[hidden] {
+  display: none !important;
+}
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  button:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+}
+button:active {
+  transform: scale(0.94);
+}
+.grid button {
+  aspect-ratio: 1;
+  padding: 0;
+  font: 600 26px/1 system-ui;
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--key), var(--mist)), var(--key);
+}
+.grid.lights button {
+  font-size: 0;
+  color: var(--ring);
+}
+.grid.lights button::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.grid button[aria-pressed='true'] {
+  color: white;
+  background: linear-gradient(145deg, #859fff, #626de2 75%, #7765dd);
+  border-color: #ffffff91;
+  box-shadow:
+    inset 0 2px 4px #ffffff4a,
+    0 5px 14px var(--halo);
+}
+.grid.lights [aria-pressed='true']::before {
+  width: 29px;
+  height: 29px;
+  border: 0;
+  border-radius: 0;
+  background: white;
+  clip-path: polygon(
+    50% 0,
+    59% 30%,
+    70% 41%,
+    100% 50%,
+    70% 59%,
+    59% 70%,
+    50% 100%,
+    41% 70%,
+    30% 59%,
+    0 50%,
+    30% 41%,
+    41% 30%
+  );
+}
+.grid .hint {
+  outline: 3px dashed currentColor;
+  outline-offset: -7px;
+}
+.grid .hint[aria-pressed='false'] {
+  color: var(--accent);
+}
+/* 五子棋单独加宽，窄栏尽量把横向空间留给交叉点。 */
+section:has(.gomoku) {
+  width: min(600px, 100%);
+  padding-inline: clamp(6px, 10% - 32px, 20px);
+}
+/* 玻璃棋盘沿用卡片的冷色调。网格线不参与点击，整格都可以落在对应交叉点上。 */
+.gomoku {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--side), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--side), minmax(0, 1fr));
+  aspect-ratio: 1;
+  margin: 18px auto 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--key), var(--mist)), var(--key);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 4px 14px #2537780d;
+}
+.gomoku svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  color: var(--muted);
+  opacity: 0.52;
+  stroke-width: 1;
+  pointer-events: none;
+}
+.gomoku button {
+  position: relative;
+  border: none;
+  background: none;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  transform: none;
+}
+.gomoku button:focus-visible {
+  outline-offset: -1px;
+}
+.gomoku .star::before {
+  content: '';
+  width: 19%;
+  height: 19%;
+  background: var(--muted);
+  border-radius: 50%;
+}
+.gomoku [data-stone] {
+  cursor: default;
+}
+.gomoku [data-stone]::before {
+  content: '';
+  border-radius: 50%;
+  width: 86%;
+  height: 86%;
+  box-shadow:
+    0 2px 4px #11183142,
+    inset 0 0 0 1px #8793ad65;
+  background: radial-gradient(circle at 34% 26%, #67718c, #242c43 50%, #0c1122 88%);
+}
+.gomoku [data-stone='white']::before {
+  background: radial-gradient(circle at 34% 26%, #fff 18%, #f4f6ff 51%, #b7c2da 96%);
+}
+.gomoku .latest::after {
+  content: '';
+  position: absolute;
+  width: 21%;
+  height: 21%;
+  border-radius: 50%;
+  background: #ef5867;
+}
+.gomoku .winning::before {
+  box-shadow:
+    0 0 0 2px #8980ff,
+    0 0 10px #7967ffad;
+}
+@media (hover: hover) {
+  .gomoku button:not([data-stone]):hover::before {
+    content: '';
+    border-radius: 50%;
+    width: 82%;
+    height: 82%;
+    background: #3a436950;
+  }
+}
+.status {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  min-height: 1.6em;
+}
+footer {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+footer button {
+  min-width: 106px;
+}
+footer button:last-child {
+  color: var(--accent);
+}
+#retry {
+  margin-top: 12px;
+}
+@media (max-width: 520px) {
+  .stage {
+    min-height: 620px;
+    padding: 60px 0;
+  }
+  section {
+    padding: 22px 14px;
+    border-radius: 23px;
+  }
+  .grid {
+    gap: 8px;
+    max-width: 236px;
+  }
+  footer button {
+    min-width: 0;
+    padding: 10px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage.done section {
+    transition:
+      opacity 0.3s,
+      transform 0.3s;
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* 象棋的 SVG 和交叉点按钮共用 9 × 10 等分坐标。 */
+section:has(.xiangqi) {
+  --glass: light-dark(#fffaf0db, #171d32eb);
+  width: min(468px, 100%);
+  padding-inline: clamp(8px, 5%, 22px);
+}
+.xiangqi {
+  display: grid;
+  grid-template: repeat(10, 1fr) / repeat(9, 1fr);
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 9 / 10;
+  margin: 16px auto;
+  border-radius: 12px;
+  color: #673b1f;
+  color: light-dark(#673b1f, #47250e);
+  background: repeating-linear-gradient(4deg, #92531c08 0 1px, transparent 2px 5px),
+    linear-gradient(115deg, #edbd7d, #ffe0a6 45%, #e5ab65);
+  box-shadow: inset 0 0 0 3px #804923, inset 0 0 16px #8e4f235c, 0 4px 10px #44271226;
+  background-color: light-dark(transparent, #cb965b);
+  background-blend-mode: normal, multiply;
+  user-select: none;
+}
+.xiangqi svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.xiangqi text {
+  text-anchor: middle;
+  font: bold 6px KaiTi, STKaiti, serif;
+  stroke: none;
+  fill: currentColor;
+}
+.xiangqi button {
+  position: relative;
+  padding: 0;
+  margin: 5%;
+  border: none;
+  border-radius: 50%;
+  transform: none;
+  background: none;
+  box-shadow: none;
+  font: bold 6.6cqi/1 KaiTi, STKaiti, serif;
+  color: #232526;
+  min-width: 0;
+  min-height: 0;
+}
+.xiangqi button:not(:empty) {
+  background: radial-gradient(circle at 35% 22%, #fff5d9, #f7d199 72%, #ce934e);
+  box-shadow: 0 2px 0 #874c25, 0 3px 5px #44291288, inset 0 0 0 1px #874c25;
+}
+.xiangqi button:not(:empty)::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.xiangqi .red {
+  color: #b41f17;
+}
+.xiangqi .last {
+  outline: 2px solid #875424;
+}
+.xiangqi .chosen,
+.xiangqi .suggested {
+  outline: 3px solid #ffed69;
+  box-shadow: 0 0 0 4px #9a5906, 0 3px 9px #70310a88;
+}
+.xiangqi .target:empty::after {
+  content: '';
+  width: 32%;
+  aspect-ratio: 1;
+  background: #096b4d;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff8;
+}
+.xiangqi .target:not(:empty)::after {
+  content: '';
+  position: absolute;
+  inset: -4%;
+  border: 3px dashed #b41f17;
+  border-radius: 50%;
+}
+.xq-undo {
+  font-size: 13px;
+  padding: 5px 10px;
+  margin-bottom: 8px;
+}
+.xq-undo:disabled {
+  opacity: .55;
+  cursor: default;
+  transform: none;
+}
