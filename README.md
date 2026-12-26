@@ -1,5 +1,7 @@
 # GameLock 游戏锁
 
+![GameLock 游戏锁，通关后解锁文章全文](docs/cover.png)
+
 GameLock 为 Halo 文章添加小游戏。作者可以为每篇文章指定挑战，也可以让系统随机出题。读者通关后，页面自动刷新并显示全文。
 
 **当前版本** 0.7.0 · **Halo** ≥ 2.25.0 · **构建环境** JDK 21 · [Apache-2.0](LICENSE)
@@ -15,7 +17,7 @@ GameLock 为 Halo 文章添加小游戏。作者可以为每篇文章指定挑�
 
 ## 安装
 
-1. 确认站点使用 Halo 2.25.0 或更高版本。按[源码构建步骤](#从源码构建)生成 `build/libs/plugin-game-lock-0.7.0.jar`。
+1. 确认站点使用 Halo 2.25.0 或更高版本。从 [Releases](https://github.com/GHOSTLaycoo/plugin-game-lock/releases) 下载插件 JAR，或按[源码构建步骤](#从源码构建)生成 `build/libs/plugin-game-lock-0.7.0.jar`。
 2. 在 Halo 后台进入「插件」，点击「安装」，上传 JAR。启用插件并刷新后台页面。
 3. 先选一篇测试文章，手动填写可公开的摘要，再按下方步骤配置游戏。
 
